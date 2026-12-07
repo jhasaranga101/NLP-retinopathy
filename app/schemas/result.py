@@ -18,4 +18,5 @@ class ExtractedTest(BaseModel):
 
 class ExtractedReport(BaseModel):
     filename: str
+    report_date: Optional[str] = None
     tests: list[ExtractedTest]

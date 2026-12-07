@@ -9,6 +9,7 @@ from app.config import ALLOWED_EXTENSIONS, MAX_UPLOAD_SIZE
 from app.extraction.document_reader import read_document
 from app.nlp.parameter_extractor import extract_parameters
 from app.nlp.test_classifier import group_parameters_by_test
+from app.nlp.date_extractor import extract_report_date
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -68,9 +69,10 @@ async def extract_report(file: UploadFile = File(...)):
         parameters, unmatched_lines = extract_parameters(pages)
 
         tests = group_parameters_by_test(parameters)
-
+        report_date = extract_report_date(pages)
         return {
             "filename": filename,
+            "report_date": report_date,
             "tests": tests
         }
 
